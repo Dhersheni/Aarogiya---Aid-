@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AarogyaAid - Your Health, Unified</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .login-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .app-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .welcome-message {
+            background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 4px solid #2196F3;
+        }
+
+        .welcome-message h3 {
+            color: #1976D2;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .welcome-message p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #E0E0E0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .auth-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .auth-btn {
+            flex: 1;
+            padding: 14px;
+            border: 2px solid #E0E0E0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .auth-btn:hover, .auth-btn.active {
+            border-color: #4CAF50;
+            background: #F1F8E9;
+            color: #2E7D32;
+        }
+
+        .consent-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .consent-checkbox input[type="checkbox"] {
+            margin-top: 4px;
+        }
+
+        .consent-checkbox label {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-bottom: 20px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+        }
+
+        .new-patient {
+            color: #2196F3;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        .new-patient:hover {
+            text-decoration: underline;
+        }
+
+        /* Patient Dashboard */
+        .dashboard {
+            display: none;
+            background: #F5F7FA;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .patient-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .patient-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .patient-details h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .patient-details p {
+            color: #666;
+            margin: 2px 0;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #2196F3;
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #E0E0E0;
+            color: #666;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Emergency Summary Card */
+        .emergency-card {
+            background: linear-gradient(135deg, #FFEBEE, #FFCDD2);
+            border: 2px solid #FF5252;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .emergency-card::before {
+            content: '🚨';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 60px;
+            opacity: 0.1;
+        }
+
+        .emergency-card h3 {
+            color: #C62828;
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .critical-alerts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .alert-tag {
+            background: #FF5252;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .recent-summary {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .summary-points {
+            list-style: none;
+            padding: 0;
+        }
+
+        .summary-points li {
+            margin: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+        }
+
+        .summary-points li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #FF5252;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+        }
+
+        .chronic-icon {
+            background: linear-gradient(135deg, #9C27B0, #7B1FA2);
+        }
+
+        .allergy-icon {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+        }
+
+        .medication-icon {
+            background: linear-gradient(135deg, #00BCD4, #0097A7);
+        }
+
+        .card-header h4 {
+            color: #333;
+            font-size: 18px;
+        }
+
+        .card-content {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .condition-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .condition-list li {
+            background: #F5F5F5;
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border-left: 4px solid #9C27B0;
+        }
+
+        /* Medical Timeline */
+        .timeline-section {
+            grid-column: 1 / -1;
+        }
+
+        .timeline {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .timeline h3 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 22px;
+        }
+
+        .timeline-items {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline-items::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #E0E0E0;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            background: #F9F9F9;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -37px;
+            top: 25px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #4CAF50;
+        }
+
+        .timeline-date {
+            color: #2196F3;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content h4 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .visit-type {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-left: 10px;
+        }
+
+        .consultation {
+            background: #E8F5E8;
+            color: #2E7D32;
+        }
+
+        .emergency {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+
+        .lab-test {
+            background: #E3F2FD;
+            color: #1976D2;
+        }
+
+        /* Search and Filter */
+        .search-filter {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .search-btn {
+            padding: 12px 24px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .filter-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tag {
+            padding: 8px 16px;
+            border: 2px solid #E0E0E0;
+            border-radius: 20px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .filter-tag:hover, .filter-tag.active {
+            border-color: #4CAF50;
+            background: #F1F8E9;
+            color: #2E7D32;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .patient-info {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .critical-alerts {
+                justify-content: center;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+
+            .login-card {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #E0E0E0;
+            border-left: 4px solid #4CAF50;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* High Contrast Mode */
+        .high-contrast {
+            filter: contrast(1.5) saturate(0.8);
+        }
+
+        /* Accessibility Enhancements */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Focus styles for keyboard navigation */
+        button:focus, input:focus, a:focus {
+            outline: 3px solid #4CAF50;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <div class="logo">🏥</div>
+            <h1 class="app-name">AarogyaAid</h1>
+            <p class="tagline">Your Health, Unified & Secure</p>
+            
+            <div class="welcome-message">
+                <h3>🌟 Welcome to India's Unified Healthcare Platform</h3>
+                <p>Access your complete medical history instantly, anywhere in India. Your health data is secure, private, and always available when you need it most.</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="aadhaar">Aadhaar Number</label>
+                    <input type="text" id="aadhaar" placeholder="Enter your 12-digit Aadhaar number" maxlength="12" pattern="[0-9]{12}" required>
+                </div>
+
+                <div class="auth-options">
+                    <button type="button" class="auth-btn active" id="numberAuth">
+                        📱 Number
+                    </button>
+                    <button type="button" class="auth-btn" id="biometricAuth">
+                        👆 Biometric
+                    </button>
+                </div>
+
+                <div class="consent-checkbox">
+                    <input type="checkbox" id="consent" required>
+                    <label for="consent">
+                        I consent to accessing my health data through AarogyaAid. I understand my data is protected by India's Digital Personal Data Protection Act 2023 and will only be used for healthcare purposes.
+                        <a href="#" style="color: #2196F3;">Read Privacy Policy</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="login-btn">🔐 Secure Login with Aadhaar</button>
+            </form>
+
+            <a href="#" class="new-patient" id="newPatient">New Patient? Generate Provisional ID</a>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Securely authenticating with Aadhaar...</p>
+        </div>
+    </div>
+
+    <!-- Patient Dashboard -->
+    <div id="dashboard" class="dashboard">
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-content">
+                    <div class="patient-info">
+                        <div class="patient-avatar">RS</div>
+                        <div class="patient-details">
+                            <h2>Rajesh Sharma</h2>
+                            <p>🆔 Aadhaar: ****-****-2345</p>
+                            <p>📅 Age: 45 years | 👤 Male</p>
+                            <p>📍 Last Visit: AIIMS Delhi - 2 days ago</p>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">🏥 Book Appointment</button>
+                        <button class="btn btn-outline" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Emergency Summary -->
+            <div class="emergency-card">
+                <h3>🚨 AI Emergency Summary - Critical Info</h3>
+                <div class="critical-alerts">
+                    <span class="alert-tag">⚠️ Diabetes Type 2</span>
+                    <span class="alert-tag">💢Hypertension</span>
+                    <span class="alert-tag">🥜 Penicillin Allergy</span>
+                </div>
+                <div class="recent-summary">
+                    <h4>📋 Recent Hospitalization Summary </h4>
+                    <ul class="summary-points">
+                        <li><strong>Sept 12, 2025:</strong> Emergency visit at AIIMS Delhi for chest pain. ECG normal, discharged after observation.</li>
+                        <li><strong>Aug 28, 2025:</strong> Routine diabetes checkup at Max Hospital. HbA1c: 7.2% - medication adjusted.</li>
+                        <li><strong>July 15, 2025:</strong> Blood pressure monitoring at Apollo. BP controlled with current medication.</li>
+                    </ul>
+                    <div style="margin-top: 15px; padding: 10px; background: #FFF3E0; border-radius: 8px;">
+                        <strong>🎯 AI Risk Assessment:</strong> <span style="color: #F57C00;">Medium Priority</span> - Monitor BP and glucose levels closely. Next checkup recommended within 2 weeks.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="search-filter">
+                <div class="search-bar">
+                    <input type="text" class="search-input" placeholder="Search medical history, hospitals, conditions...">
+                    <button class="search-btn">🔍 Search</button>
+                </div>
+                <div class="filter-tags">
+                    <span class="filter-tag active">All Records</span>
+                    <span class="filter-tag">Emergency Visits</span>
+                    <span class="filter-tag">Chronic Illness</span>
+                    <span class="filter-tag">Lab Results</span>
+                    <span class="filter-tag">Medications</span>
+                    <span class="filter-tag">Consultations</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Summary Cards -->
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="card-header">
+                            <div class="card-icon chronic-icon">🏥</div>
+                            <h4>Chronic Conditions</h4>
+                        </div>
+                        <div class="card-content">
+                            <ul class="condition-list">
+                                <li><strong>Type 2 Diabetes</strong><br>Diagnosed: March 2019<br>Status: Well controlled</li>
+                                <li><strong>Hypertension</strong><br>Diagnosed: June 2020<br>Status: Managed with medication</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="card-header">
+                            <div class="card-icon allergy-icon">⚠️</div>
+                            <h4>Allergies & Alerts</h4>
+                        </div>
+                        <div class="card-content">
+                            <p><strong>🥜 Drug Allergies:</strong></p>
+                            <p>• Penicillin - Severe reaction</p>
+                            <p>• Aspirin - Mild gastric irritation</p>
+                            <p style="margin-top: 15px;"><strong>🍽️ Food Allergies:</strong></p>
+                            <p>• None reported</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="card-header">
+                            <div class="card-icon medication-icon">💊</div>
+                            <h4>Current Medications</h4>
+                        </div>
+                        <div class="card-content">
+                            <p><strong>Metformin 500mg</strong> - Twice daily</p>
+                            <p><strong>Lisinopril 10mg</strong> - Once daily</p>
+                            <p><strong>Atorvastatin 20mg</strong> - Once at bedtime</p>
+                            <p style="margin-top: 15px; font-size: 12px; color: #999;">Last updated: Sept 10, 2025</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medical Timeline -->
+                <div class="timeline-section">
+                    <div class="timeline">
+                        <h3>📅 Medical History Timeline</h3>
+                        <div class="timeline-items">
+                            <div class="timeline-item">
+                                <div class="timeline-date">September 12, 2025</div>
+                                <div class="timeline-content">
+                                    <h4>AIIMS Delhi - Emergency Department <span class="visit-type emergency">Emergency</span></h4>
+                                    <p>Chief complaint: Chest pain and shortness of breath. ECG performed, troponin levels normal. Discharged after 6-hour observation. Advised follow-up with cardiologist.</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-date">August 28, 2025</div>
+                                <div class="timeline-content">
+                                    <h4>Max Super Speciality Hospital <span class="visit-type consultation">Consultation</span></h4>
+                                    <p>Routine diabetes follow-up with Dr. Priya Malhotra. HbA1c: 7.2%. Metformin dosage adjusted. Diet counseling provided.</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-date">August 15, 2025</div>
+                                <div class="timeline-content">
+                                    <h4>PathLab Diagnostics <span class="visit-type lab-test">Lab Test</span></h4>
+                                    <p>Comprehensive metabolic panel, lipid profile, and HbA1c testing. Results uploaded to patient portal.</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-date">July 15, 2025</div>
+                                <div class="timeline-content">
+                                    <h4>Apollo Hospital <span class="visit-type consultation">Consultation</span></h4>
+                                    <p>Blood pressure monitoring and medication review. BP: 128/82 mmHg. Current antihypertensive therapy continued.</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-date">June 20, 2025</div>
+                                <div class="timeline-content">
+                                    <h4>Fortis Healthcare <span class="visit-type lab-test">Lab Test</span></h4>
+                                    <p>Annual comprehensive health checkup including cardiac screening, liver function tests, and kidney function assessment.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Authentication state
+        let isAuthenticated = false;
+
+        // DOM elements
+        const loginScreen = document.getElementById('loginScreen');
+        const dashboard = document.getElementById('dashboard');
+        const loginForm = document.getElementById('loginForm');
+        const loading = document.getElementById('loading');
+        const numberAuthBtn = document.getElementById('numberAuth');
+        const biometricAuthBtn = document.getElementById('biometricAuth');
+
+        // Authentication method toggle
+        numberAuthBtn.addEventListener('click', () => {
+            numberAuthBtn.classList.add('active');
+            biometricAuthBtn.classList.remove('active');
+        });
+
+        biometricAuthBtn.addEventListener('click', () => {
+            biometricAuthBtn.classList.add('active');
+            numberAuthBtn.classList.remove('active');
+            // Simulate biometric authentication
+            simulateBiometric();
+        });
+
+        // Form submission
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            authenticateUser();
+        });
+
+        // Simulate biometric authentication
+        function simulateBiometric() {
+            showLoading();
+            setTimeout(() => {
+                hideLoading();
+                if (Math.random() > 0.2) { // 80% success rate
+                    showDashboard();
+                } else {
+                    alert('Biometric authentication failed. Please try again or use Aadhaar number.');
+                }
+            }, 2000);
+        }
+
+        // Authenticate user
+        function authenticateUser() {
+            const aadhaarInput = document.getElementById('aadhaar');
+            const consentCheckbox = document.getElementById('consent');
+            
+            // Validate Aadhaar number
+            if (aadhaarInput.value.length !== 12 || !/^\d{12}$/.test(aadhaarInput.value)) {
+                alert('Please enter a valid 12-digit Aadhaar number.');
+                return;
+            }
+            
+            // Check consent
+            if (!consentCheckbox.checked) {
+                alert('Please provide consent to access your health data.');
+                return;
+            }
+
+            showLoading();
+            
+            // Simulate authentication process
+            setTimeout(() => {
+                hideLoading();
+                showDashboard();
+            }, 2500);
+        }
+
+        // Show loading state
+        function showLoading() {
+            document.querySelector('.login-card').style.display = 'none';
+            loading.style.display = 'block';
+        }
+
+        // Hide loading state
+        function hideLoading() {
+            loading.style.display = 'none';
+        }
+
+        // Show dashboard
+        function showDashboard() {
+            loginScreen.style.display = 'none';
+            dashboard.classList.add('active');
+            isAuthenticated = true;
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                isAuthenticated = false;
+                dashboard.classList.remove('active');
+                loginScreen.style.display = 'flex';
+                document.querySelector('.login-card').style.display = 'block';
+                
+                // Reset form
+                document.getElementById('aadhaar').value = '';
+                document.getElementById('consent').checked = false;
+            }
+        }
+
+        // New patient registration
+        document.getElementById('newPatient').addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Provisional ID Generation:\n\nFor new patients without Aadhaar, we can generate a temporary healthcare ID. Please visit the nearest registered hospital with valid ID proof (Voter ID, Driving License, etc.) to complete registration.\n\nProvisional ID: TEMP-' + Math.random().toString(36).substr(2, 8).toUpperCase());
+        });
+
+        // Filter functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterTags = document.querySelectorAll('.filter-tag');
+            filterTags.forEach(tag => {
+                tag.addEventListener('click', () => {
+                    // Remove active class from all tags
+                    filterTags.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tag
+                    tag.classList.add('active');
+                    
+                    // Here you would implement actual filtering logic
+                    console.log('Filter applied:', tag.textContent);
+                });
+            });
+
+            // Search functionality
+            const searchBtn = document.querySelector('.search-btn');
+            const searchInput = document.querySelector('.search-input');
+            
+            searchBtn.addEventListener('click', () => {
+                const searchTerm = searchInput.value.trim();
+                if (searchTerm) {
+                    alert(`Searching for: "${searchTerm}"\n\nIn a real implementation, this would filter the medical timeline and show relevant results.`);
+                }
+            });
+
+            // Enter key search
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    searchBtn.click();
+                }
+            });
+        });
+
+        // Accessibility enhancements
+        document.addEventListener('keydown', (e) => {
+            // ESC key to close modals or logout
+            if (e.key === 'Escape' && isAuthenticated) {
+                logout();
+            }
+        });
+
+        // Auto-format Aadhaar input
+        document.getElementById('aadhaar').addEventListener('input', (e) => {
+            // Remove non-numeric characters
+            let value = e.target.value.replace(/\D/g, '');
+            // Limit to 12 digits
+            if (value.length > 12) {
+                value = value.substr(0, 12);
+            }
+            e.target.value = value;
+        });
+
+    </script>
+</body>
+</html>
